@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Kiora Pharmaceuticals, Inc. (Nasdaq: KPRX) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Kiora (Nasdaq: KPRX) investor relations page. Not affiliated with Kiora Pharmaceuticals, Inc.; the official IR site is https://ir.kiorapharma.com/.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&amp;family=Sometype+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#3060ac,accent-2=#f68b37,deep=#1a3358" --strategy restrained  (restrained)
+     accent   #3060ac oklch(0.496 0.132 259.3)
+     accent-2 #f68b37 oklch(0.739 0.160 54.5)
+     deep     #1a3358 oklch(0.322 0.073 258.1)
+     measured: white on --accent-ink 7.23:1, --accent-ink on --paper 7.03:1, --text-mid on --tint 5.65:1 */
+  --H: 259.3; --Hn: 258.1;
+  --accent:        oklch(0.78 0.112 259.3); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; derived L0.78 */
+  --accent-lo:     oklch(0.78 0.112 259.3 / 0.14);
+  --accent-lt:     oklch(0.86 0.069 259.3); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.132 259.3); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.122 259.3); /* hover */
+  --accent-2:      oklch(0.739 0.160 54.5); /* real */
+  --accent-2-lt:   oklch(0.86 0.087 54.5);
+  --accent-2-ink:  oklch(0.46 0.114 54.5);
+  --ink:           oklch(0.26 0.027 258.1); /* headings */
+  --deep:          oklch(0.215 0.051 258.1); /* permanently dark band */
+  --paper:         oklch(0.99 0.004 258.1);
+  --card:          oklch(0.996 0.001 258.1);
+  --tint:          oklch(0.965 0.016 259.3); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 259.3); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.027 258.1);
+  --text-mid:      oklch(0.49 0.027 258.1);
+  --line:          oklch(0.30 0.010 258.1 / 0.13);
+  --line-d:        oklch(0.98 0.009 259.3 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.122 259.3 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 259.3 / 0.05);
+  --serif:         'Lato', system-ui, sans-serif;
+  --sans:          'Literata', system-ui, sans-serif;
+  --mono:          'Sometype Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:326px){.nav-tick{display:none}}
+/* mc:layer */
+/* Kiora: magazine grid. Lato carries the company's own voice (light lines, one heavy phrase). */
+body{font-size:16.5px;line-height:1.65}
+.nav-logo img{height:38px}
+.nav-links{gap:20px}
+.btn{font-family:var(--serif);font-weight:700;font-size:.9rem;border-radius:999px;padding:12px 24px}
+h1,h2,h3{font-family:var(--serif)}
+h1{font-weight:300;font-size:clamp(2.5rem,5vw,4.1rem);line-height:1.04;letter-spacing:-.02em}
+h1 em,h2 em{font-style:normal;font-weight:900}
+h2{font-weight:300;font-size:clamp(1.9rem,3.6vw,2.85rem);line-height:1.12}
+h3{font-weight:700;font-size:1.12rem;line-height:1.3;margin-bottom:10px}
+.eyebrow{font-weight:500}
+.eyebrow::before{background:var(--accent-2)}
+.lead{font-size:clamp(1.05rem,1.5vw,1.2rem)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+sup.fn{font-family:var(--mono);font-size:.62em;line-height:0;margin-left:2px}
+sup.fn a{color:inherit;text-decoration:underline;text-underline-offset:2px;padding:0 1px}
+blockquote p{font-family:var(--serif);font-weight:300;font-size:1.3rem;line-height:1.38;color:var(--ink)}
+blockquote cite{display:block;margin-top:12px;font-style:normal;font-size:.82rem;line-height:1.5;color:var(--text-mid)}
+ul.ruled{list-style:none}
+ul.ruled li{padding:11px 0;border-top:1px solid var(--line)}
+ul.ruled li:last-child{border-bottom:1px solid var(--line)}
+
+/* ---- hero ---- */
+main>section.hero{padding:clamp(36px,5vw,60px) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,6.3fr) minmax(0,5.7fr);column-gap:clamp(28px,4vw,56px);align-items:center}
+.hero-copy h1{margin-bottom:22px}
+.hero-art{margin:0;justify-self:end;width:100%;max-width:540px}
+.fundus{width:100%;height:auto}
+.hero-art figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font-size:.8rem;line-height:1.45;color:var(--text-mid)}
+.motif-btn{flex:none;min-width:76px;min-height:44px;border:1.5px solid var(--tint-2);border-radius:999px;background:var(--card);color:var(--accent-ink);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.motif-btn[aria-pressed="true"]{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.proofs{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink)}
+.proofs li{padding:20px 22px 30px 0;border-right:1px solid var(--line)}
+.proofs li+li{padding-left:22px}
+.proofs li:last-child{border-right:0}
+.proofs b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(1.55rem,2.5vw,2.1rem);line-height:1.1;color:var(--ink);letter-spacing:-.01em}
+.proofs span{display:block;margin-top:8px;font-size:.86rem;line-height:1.5;color:var(--text-mid)}
+
+/* the drawing loops healthy, then occluded; with motion off it rests on the occluded state */
+.motif-pale{opacity:.9;animation:fx-pale 11s ease-in-out infinite}
+.motif-vessel{opacity:.5;animation:fx-vessel 11s ease-in-out infinite}
+.motif-flow{opacity:0;animation:fx-move .9s linear infinite,fx-show 11s ease-in-out infinite}
+.motif-clot{animation:fx-clot 11s ease-in-out infinite}
+.motif-ring{opacity:.55;transform-origin:404px 300px;animation:fx-ring 11s ease-out infinite}
+@keyframes fx-pale{0%,38%{opacity:0}54%,90%{opacity:.9}100%{opacity:0}}
+@keyframes fx-vessel{0%,38%{opacity:1}54%,90%{opacity:.5}100%{opacity:1}}
+@keyframes fx-move{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}
+@keyframes fx-show{0%,36%{opacity:.95}44%,92%{opacity:0}100%{opacity:.95}}
+@keyframes fx-clot{0%,34%{opacity:0}42%,92%{opacity:1}100%{opacity:0}}
+@keyframes fx-ring{0%,40%{opacity:0;transform:scale(.3)}46%{opacity:.9;transform:scale(.5)}62%{opacity:0;transform:scale(1.5)}63%{opacity:0;transform:scale(.3)}68%{opacity:.8;transform:scale(.5)}86%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(.3)}}
+
+/* ---- the condition: colour field + sequence ---- */
+main>section.split{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.half{display:flex;align-items:center;padding:clamp(56px,7vw,96px) 0}
+.half-in{width:min(100%,592px);padding:0 clamp(22px,4vw,52px)}
+.half:first-child{justify-content:flex-end}
+.half.field{background-color:#1a3358;color:#fff}
+.huge{font-family:var(--serif);font-weight:900;font-size:clamp(7rem,17vw,14rem);line-height:.86;letter-spacing:-.045em}
+.huge i{font-style:normal;font-size:.42em;letter-spacing:-.01em;color:#f68b37;vertical-align:top}
+.huge-label{margin-top:22px;font-family:var(--serif);font-weight:300;font-size:clamp(1.4rem,2.3vw,1.95rem);line-height:1.3;max-width:20ch}
+.field-note{margin-top:28px;padding-top:22px;border-top:1px solid oklch(1 0 0/.24);color:oklch(0.9 0.02 258);max-width:44ch}
+.field sup.fn{font-size:.5em}
+.field .field-note sup.fn{font-size:.62em}
+.steps{list-style:none;counter-reset:st;margin:26px 0 24px}
+.steps li{counter-increment:st;position:relative;padding:13px 0 13px 46px;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(st);position:absolute;left:0;top:13px;width:28px;height:28px;border-radius:50%;background:var(--accent-ink);color:#fff;font-family:var(--mono);font-size:.78rem;display:grid;place-items:center}
+.steps b{display:block;font-family:var(--serif);font-weight:700;color:var(--ink)}
+
+/* ---- evidence: the eye chart ---- */
+.ev-head,.pl-head,.team-head{display:grid;grid-template-columns:minmax(0,6.6fr) minmax(0,5.4fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:clamp(32px,4vw,48px)}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden}
+.charts figure{margin:0;padding:clamp(20px,3vw,36px);text-align:center}
+.charts figure+figure{border-left:1px solid var(--line)}
+.charts figcaption{font-size:.95rem;line-height:1.4;color:var(--text-mid);border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.charts figcaption .num{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(2.4rem,5vw,4rem);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.is-kio figcaption{border-bottom-color:#f68b37}
+.optotypes{width:100%;max-width:470px;height:auto;margin-inline:auto}
+.opt{color:var(--ink);opacity:.11}
+.opt.on{opacity:1;transition:opacity .3s ease calc(var(--i) * 55ms)}
+.pbo .opt.on{color:oklch(0.47 0.05 258)}
+.kio .opt.on{color:oklch(0.63 0.17 50)}
+.js .charts:not(.in) .opt.on{opacity:.11}
+.chart-key{margin:14px 0 0;font-size:.8rem;color:var(--text-mid)}
+.ev-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:clamp(32px,4vw,48px)}
+.ev-notes>*{border-top:1px solid var(--line);padding-top:20px}
+.ev-notes blockquote{border-top:3px solid #f68b37}
+.ev-notes blockquote p{font-size:1.14rem}
+
+/* ---- pipeline ---- */
+.strem{border-left:0;border-top:3px solid #f68b37;padding-top:18px}
+.pipe{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px clamp(16px,2.4vw,28px)}
+.pipe-row{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,6.4fr) minmax(0,2.2fr);gap:20px;align-items:center;padding:17px 0;border-top:1px solid var(--line);font-size:.92rem;line-height:1.4}
+.pipe-row:first-child{border-top:0}
+.pipe-row b{display:block;font-family:var(--serif);font-weight:900;color:var(--ink);font-size:1.05rem}
+.pipe-cols{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid);padding:13px 0}
+.pipe-cols .stages{display:grid;grid-template-columns:repeat(4,1fr)}
+.pipe-cols i{font-style:normal}
+.pipe-row:not(.pipe-cols) .stages{position:relative;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:25% 100%}
+.bar{display:flex;align-items:center;width:var(--w);min-height:34px;padding:5px 12px;border-radius:0 999px 999px 0;background:var(--accent-ink);color:#fff;font-family:var(--serif);font-weight:700;font-size:.82rem;line-height:1.25}
+.lead-row .bar{background:#1a3358}
+.bar.planned{background:var(--card);color:var(--accent-ink);border:1.5px dashed var(--accent-ink)}
+.bar.early{background:var(--tint-2);color:var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);margin-top:clamp(32px,4vw,48px)}
+.plan h3.sub{margin-top:26px}
+.plan p+p{margin-top:12px}
+.plan ul.ruled li{font-size:.94rem}
+
+/* ---- KIO-301 ---- */
+.k-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
+.k-copy h2{margin-bottom:18px}
+.fmri{margin:0}
+.fmri img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line-d)}
+.fmri figcaption{margin-top:12px;font-size:.8rem;line-height:1.5;color:oklch(0.8 0.015 258)}
+.k-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:clamp(36px,5vw,56px)}
+.k-cols>div{border-top:1px solid var(--line-d);padding-top:20px}
+.k-cols p,.k-cols li{font-size:.95rem}
+.k-cols ul.ruled li{border-color:var(--line-d);padding:10px 0}
+.k-cols ul.ruled li:first-child{border-top:0;padding-top:0}
+.k-cols ul.ruled li:last-child{border-bottom:0}
+.k-cols b{color:#fff}
+
+/* ---- leadership ---- */
+.people{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.people img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.people h3{margin-bottom:4px}
+.people .role{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);line-height:1.5;margin-bottom:10px;min-height:3em}
+.people p:not(.role){font-size:.9rem;line-height:1.55}
+
+/* ---- investors ---- */
+.inv{display:grid;grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);gap:clamp(32px,5vw,72px);align-items:start}
+.huge-cash{margin-top:26px;font-family:var(--serif);font-weight:900;font-size:clamp(3.6rem,8vw,6.2rem);line-height:.95;letter-spacing:-.03em;color:var(--ink)}
+.huge-cash-label{margin:10px 0 24px;max-width:36ch;color:var(--text-mid)}
+.inv-facts ul.ruled li{font-size:.92rem}
+.contact{margin-top:20px;font-size:.9rem}
+.contact a{color:var(--accent-ink);text-decoration:underline;display:inline-block;padding:6px 0}
+.inv-news h3{font-size:1.35rem;font-weight:300;padding-bottom:14px;border-bottom:2px solid var(--ink);margin:0}
+.news{list-style:none}
+.news li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.news time{font-family:var(--mono);font-size:.74rem;color:var(--text-mid);padding-top:4px}
+.news a{font-family:var(--serif);font-weight:700;font-size:1.02rem;line-height:1.4;color:var(--ink)}
+.news a:hover{color:var(--accent-ink);text-decoration:underline}
+.statements{margin-top:28px}
+.statements table.fin{min-width:0;font-size:.86rem}
+.statements table.fin th,.statements table.fin td{padding:11px 16px}
+.statements thead th+th{text-align:right}
+@media (max-width:640px){.statements table.fin{font-size:.76rem}.statements table.fin th,.statements table.fin td{padding:9px 8px}.statements table.fin caption{padding:12px 8px}.statements table.fin td.num{white-space:nowrap}}
+.statements tbody th{font-weight:400;text-align:left}
+.statements>p{margin-top:12px;font-size:.86rem;color:var(--text-mid)}
+.statements>p a{color:var(--accent-ink);text-decoration:underline}
+
+/* ---- footer sources ---- */
+.edgar{margin-bottom:20px}
+.edgar a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-family:var(--serif);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.sources{margin:0 0 8px;padding:0 0 24px 1.6em;border-bottom:1px solid var(--line-d);font-size:.78rem;line-height:1.7;columns:2;column-gap:48px}
+.sources li{break-inside:avoid;padding-bottom:6px}
+.sources a{text-decoration:underline}
+.sources li:target{color:#fff;background:oklch(1 0 0/.08)}
+
+/* amplification: one heavy phrase, a larger retina, the result panel on a warm ground */
+@media (min-width:901px){
+  h1{font-size:clamp(3rem,5.6vw,4.7rem)}
+  h1 em{display:block;font-size:1.14em;line-height:1;margin-top:.06em;text-wrap:balance}
+  .hero-art{max-width:580px}
+}
+.fundus{filter:drop-shadow(0 26px 40px oklch(0.45 0.12 45/.28))}
+.proofs b{font-size:clamp(1.65rem,3.1vw,2.6rem)}
+.charts figcaption .num{font-size:clamp(3rem,7vw,5.4rem);letter-spacing:-.03em}
+.charts figure.is-kio{background:oklch(0.975 0.018 62)}
+.charts figure.is-kio figcaption{color:var(--text);border-bottom-width:4px}
+.huge-cash{font-size:clamp(4rem,9vw,7.2rem)}
+@media (max-width:1000px){
+  .nav-links{gap:14px}
+}
+@media (max-width:900px){
+  .hero-grid,.ev-head,.pl-head,.team-head,.k-top,.inv{grid-template-columns:minmax(0,1fr)}
+  .hero-art{justify-self:center;max-width:440px;margin-top:32px}
+  .proofs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proofs li{border-bottom:1px solid var(--line);padding-bottom:20px}
+  .proofs li:nth-child(2){border-right:0}
+  .proofs li:nth-child(odd){padding-left:0}
+  .proofs li:nth-child(n+3){border-bottom:0}
+  main>section.split{grid-template-columns:minmax(0,1fr)}
+  .half,.half:first-child{justify-content:flex-start;padding:56px 0}
+  .half-in{width:100%;max-width:640px;margin-inline:auto;padding:0 22px}
+  .ev-notes,.plan,.k-cols{grid-template-columns:minmax(0,1fr)}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sources{columns:1}
+}
+@media (max-width:640px){
+  .charts{grid-template-columns:minmax(0,1fr)}
+  .charts figure+figure{border-left:0;border-top:1px solid var(--line)}
+  .pipe-cols{display:none}
+  .pipe-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pipe-row:nth-child(2){border-top:0}
+  .pipe-row:not(.pipe-cols) .stages{background-image:none;background-color:var(--tint);border-radius:0 999px 999px 0}
+  .news li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .hero .ctas .btn{width:100%;justify-content:center}
+}
+@media (max-width:480px){
+  .people{grid-template-columns:minmax(0,1fr)}
+  .people li{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;align-content:start}
+  .people img{grid-row:span 3;margin:0}
+  .people .role{min-height:0}
+  .nav-logo img{height:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .opt.on{transition:none}
+  .js .charts:not(.in) .opt.on{opacity:1}
+}
+@media print{.half.field,.half.field *{background:#fff!important;color:#111!important}.opt.on{opacity:1!important}}
+.statements table.fin tbody tr:last-child th{border-bottom:0}
+/* mc:surface */
+/* Kiora surface system, derived from the fundus drawing: every stock carries rings spreading from one optic disc
+   on a 56px step. Blue ink on white, blind white on tint, negative on navy. Washes sit on top. */
+.sec-white{background-color:var(--paper);background-image:
+  linear-gradient(to bottom,var(--tint) 0,oklch(0.99 0.004 258/0) 240px),
+  repeating-radial-gradient(circle at 100% 100%,oklch(0.46 0.132 259/.07) 0 1.2px,transparent 1.2px 56px)}
+.hero.sec-white{background-image:
+  radial-gradient(52% 64% at 78% 40%,oklch(0.93 0.05 55/.75),transparent 72%),
+  radial-gradient(60% 70% at 0 0,oklch(0.95 0.025 259),transparent 70%),
+  repeating-radial-gradient(circle at 78% 40%,oklch(0.46 0.132 259/.08) 0 1.2px,transparent 1.2px 56px)}
+.sec-tint{background-color:var(--tint);background-image:
+  repeating-radial-gradient(circle at 0 0,oklch(1 0 0/.85) 0 1.6px,transparent 1.6px 56px),
+  linear-gradient(to bottom,oklch(0.972 0.012 259),oklch(0.945 0.025 259))}
+.sec-dark{background-color:var(--deep);background-image:
+  radial-gradient(55% 70% at 100% 0,oklch(0.33 0.075 259/.85),transparent 72%),
+  radial-gradient(40% 55% at 0 100%,oklch(0.30 0.06 45/.5),transparent 70%),
+  repeating-radial-gradient(circle at 100% 0,oklch(1 0 0/.055) 0 1.4px,transparent 1.4px 56px)}
+.split .half.field{background-image:
+  repeating-radial-gradient(circle at 0 100%,oklch(1 0 0/.09) 0 1.4px,transparent 1.4px 56px),
+  linear-gradient(200deg,#264f8c 0,#1a3358 60%)}
+footer{background-image:repeating-radial-gradient(circle at 100% 0,oklch(1 0 0/.04) 0 1.4px,transparent 1.4px 56px)}
+.table-scroll{background:var(--card)}
+@media print{.sec-white,.sec-tint,.sec-dark,.half.field,footer{background-image:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Kiora Pharmaceuticals, Inc. Official investor relations: <a href="https://ir.kiorapharma.com/" target="_blank" rel="noopener">ir.kiorapharma.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="Kiora Pharmaceuticals" width="660" height="205"></span><span class="nav-tick">Nasdaq: KPRX</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#condition">CRAO</a></li>
+        <li><a href="#evidence">Phase 3 data</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#kio301">KIO-301</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001372514&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://d1io3yog0oux5.cloudfront.net/_7a6bec122ac6c82e8e6f229abf4ed813/kiorapharma/db/2292/22811/pdf/Kiora_Pharma_Corporate_Presentation_October_29_2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero sec-white">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Late-stage retinal therapeutics</p>
+      <h1>An oral drug candidate for the <em>stroke of the eye</em></h1>
+      <p class="lead">Kiora Pharmaceuticals is a late-stage retinal therapeutics company. Its lead program, KIO-401, targets central retinal artery occlusion (CRAO), a sudden loss of blood flow to the retina with no approved therapy.<sup class="fn"><a href="#fn-1" id="fr-1" aria-label="Source 1">1</a></sup></p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://d1io3yog0oux5.cloudfront.net/_7a6bec122ac6c82e8e6f229abf4ed813/kiorapharma/db/2292/22811/pdf/Kiora_Pharma_Corporate_Presentation_October_29_2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation</a>
+        <a class="btn btn-ghost" href="https://ir.kiorapharma.com/financial-information/financial-results?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </div>
+    </div>
+    <figure class="hero-art" id="hero-motif">
+      <svg class="fundus" viewBox="-20 -20 640 640" role="img" aria-label="Illustration of a central retinal artery occlusion: blood flow stops at the central retinal artery and the retina turns pale">
+<defs>
+<radialGradient id="fx-healthy" cx="55%" cy="48%" r="58%"><stop offset="0" stop-color="#f9a154"/><stop offset=".6" stop-color="#e3743a"/><stop offset="1" stop-color="#8f3a22"/></radialGradient>
+<radialGradient id="fx-pale" cx="52%" cy="50%" r="55%"><stop offset="0" stop-color="#fdebdd"/><stop offset=".68" stop-color="#f3c9ae"/><stop offset="1" stop-color="#c58467"/></radialGradient>
+<radialGradient id="fx-mac"><stop offset="0" stop-color="#7d1d14"/><stop offset=".55" stop-color="#b0352a"/><stop offset="1" stop-color="#b0352a" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="300" cy="300" r="310" fill="none" stroke="#1a3358" stroke-width="10" stroke-dasharray="1.4 14.83" opacity=".55"/>
+<circle cx="300" cy="300" r="292" fill="url(#fx-healthy)"/>
+<circle class="motif-pale" cx="300" cy="300" r="292" fill="url(#fx-pale)"/>
+<circle cx="236.0" cy="306.0" r="40" fill="url(#fx-mac)"/>
+<g class="motif-vessel" fill="none" stroke="#7a1d12" stroke-linecap="round" stroke-linejoin="round"><path d="M400.0 270.0 L400.0 262.5 L399.5 255.2 L398.5 247.9 L396.9 240.8" stroke-width="9.00"/><path d="M396.9 240.8 L394.9 233.8 L392.4 227.0 L389.3 220.3 L385.9 213.8" stroke-width="8.39"/><path d="M385.9 213.8 L381.9 207.4 L377.5 201.3 L372.7 195.4 L367.5 189.7" stroke-width="7.78"/><path d="M367.5 189.7 L361.8 184.3 L355.8 179.1 L349.3 174.2 L342.5 169.5" stroke-width="7.16"/><path d="M342.5 169.5 L335.4 165.2 L327.8 161.1 L320.0 157.4 L311.8 154.0" stroke-width="6.55"/><path d="M311.8 154.0 L303.2 150.9 L294.4 148.3 L285.3 145.9 L275.9 144.0" stroke-width="5.94"/><path d="M275.9 144.0 L266.2 142.5 L256.2 141.3 L246.1 140.6 L235.6 140.4" stroke-width="5.33"/><path d="M235.6 140.4 L225.0 140.5 L214.1 141.2 L203.0 142.3 L191.7 143.9" stroke-width="4.72"/><path d="M191.7 143.9 L180.3 146.0 L168.7 148.7 L156.9 151.8 L145.0 155.5" stroke-width="4.10"/><path d="M145.0 155.5 L132.9 159.8 L120.7 164.6 L108.4 170.0 L96.0 176.0" stroke-width="3.49"/><path d="M392.4 227.0 Q359.1 220.3 332.8 204.0" stroke-width="4.45"/><path d="M359.1 220.3 Q355.3 224.8 339.6 237.4" stroke-width="2.44"/><path d="M377.5 201.3 Q389.4 171.9 411.7 153.6" stroke-width="4.11"/><path d="M389.4 171.9 Q405.9 162.0 410.5 160.0" stroke-width="2.26"/><path d="M355.8 179.1 Q322.5 193.7 298.5 216.4" stroke-width="3.77"/><path d="M322.5 193.7 Q326.0 203.3 317.6 221.0" stroke-width="2.07"/><path d="M327.8 161.1 Q325.4 139.0 328.9 119.0" stroke-width="3.44"/><path d="M325.4 139.0 Q337.3 128.8 337.2 126.7" stroke-width="1.89"/><path d="M294.4 148.3 Q279.3 161.3 263.7 170.6" stroke-width="3.10"/><path d="M279.3 161.3 Q286.3 164.9 281.2 176.4" stroke-width="1.70"/><path d="M256.2 141.3 Q247.1 118.8 242.7 97.2" stroke-width="2.76"/><path d="M247.1 118.8 Q255.7 105.9 252.2 101.0" stroke-width="1.52"/><path d="M214.1 141.2 Q203.4 160.2 193.3 177.2" stroke-width="2.43"/><path d="M203.4 160.2 Q210.7 164.4 206.0 176.6" stroke-width="1.33"/><path d="M168.7 148.7 Q150.6 134.2 131.3 125.6" stroke-width="2.09"/><path d="M150.6 134.2 Q157.0 121.3 151.5 116.5" stroke-width="1.15"/><path d="M120.7 164.6 Q119.8 189.6 111.9 210.9" stroke-width="1.75"/><path d="M119.8 189.6 Q132.8 192.2 133.7 202.7" stroke-width="0.96"/><path d="M400.0 330.0 L400.3 337.8 L400.1 345.4 L399.4 353.0 L398.1 360.4" stroke-width="9.00"/><path d="M398.1 360.4 L396.4 367.7 L394.1 374.9 L391.4 381.8 L388.2 388.7" stroke-width="8.39"/><path d="M388.2 388.7 L384.6 395.3 L380.5 401.8 L375.9 408.0 L371.0 414.0" stroke-width="7.78"/><path d="M371.0 414.0 L365.6 419.8 L359.8 425.3 L353.6 430.5 L347.1 435.5" stroke-width="7.16"/><path d="M347.1 435.5 L340.1 440.2 L332.9 444.6 L325.2 448.7 L317.2 452.5" stroke-width="6.55"/><path d="M317.2 452.5 L309.0 455.9 L300.3 459.0 L291.4 461.7 L282.2 464.1" stroke-width="5.94"/><path d="M282.2 464.1 L272.7 466.0 L263.0 467.6 L252.9 468.7 L242.7 469.4" stroke-width="5.33"/><path d="M242.7 469.4 L232.1 469.7 L221.4 469.5 L210.5 468.9 L199.3 467.7" stroke-width="4.72"/><path d="M199.3 467.7 L187.9 466.1 L176.4 464.0 L164.7 461.4 L152.8 458.2" stroke-width="4.10"/><path d="M152.8 458.2 L140.8 454.5 L128.7 450.2 L116.4 445.4 L104.0 440.0" stroke-width="3.49"/><path d="M394.1 374.9 Q364.8 379.2 339.9 389.6" stroke-width="4.45"/><path d="M364.8 379.2 Q363.5 383.9 350.2 396.5" stroke-width="2.44"/><path d="M380.5 401.8 Q391.4 434.5 387.3 465.6" stroke-width="4.11"/><path d="M391.4 434.5 Q390.0 441.4 376.6 456.2" stroke-width="2.26"/><path d="M359.8 425.3 Q330.4 420.0 305.3 409.4" stroke-width="3.77"/><path d="M330.4 420.0 Q327.8 423.5 313.2 435.0" stroke-width="2.07"/><path d="M332.9 444.6 Q323.9 472.8 330.1 498.9" stroke-width="3.44"/><path d="M323.9 472.8 Q319.5 473.0 303.0 481.3" stroke-width="1.89"/><path d="M300.3 459.0 Q284.9 441.6 272.2 424.7" stroke-width="3.10"/><path d="M284.9 441.6 Q282.1 438.7 267.3 443.9" stroke-width="1.70"/><path d="M263.0 467.6 Q252.1 484.0 240.9 497.9" stroke-width="2.76"/><path d="M252.1 484.0 Q250.7 481.1 237.3 486.2" stroke-width="1.52"/><path d="M221.4 469.5 Q205.5 440.4 187.8 416.0" stroke-width="2.43"/><path d="M205.5 440.4 Q199.2 433.5 180.9 434.7" stroke-width="1.33"/><path d="M176.4 464.0 Q164.2 479.5 160.9 497.1" stroke-width="2.09"/><path d="M164.2 479.5 Q162.7 476.0 149.1 480.5" stroke-width="1.15"/><path d="M128.7 450.2 Q118.1 423.8 119.2 397.9" stroke-width="1.75"/><path d="M118.1 423.8 Q113.8 416.2 97.5 416.7" stroke-width="0.96"/><path d="M416.0 272.0 L417.3 266.9 L418.6 261.9 L420.1 256.9 L421.7 252.0" stroke-width="7.00"/><path d="M421.7 252.0 L423.4 247.2 L425.2 242.4 L427.1 237.7 L429.2 233.0" stroke-width="6.52"/><path d="M429.2 233.0 L431.3 228.5 L433.6 223.9 L436.0 219.5 L438.4 215.1" stroke-width="6.05"/><path d="M438.4 215.1 L441.0 210.8 L443.7 206.6 L446.6 202.5 L449.5 198.4" stroke-width="5.57"/><path d="M449.5 198.4 L452.5 194.4 L455.6 190.5 L458.9 186.7 L462.2 183.0" stroke-width="5.10"/><path d="M462.2 183.0 L465.7 179.4 L469.3 175.8 L473.0 172.4 L476.8 169.0" stroke-width="4.62"/><path d="M476.8 169.0 L480.7 165.8 L484.7 162.6 L488.8 159.6 L493.0 156.6" stroke-width="4.14"/><path d="M493.0 156.6 L497.3 153.8 L501.8 151.1 L506.3 148.4 L511.0 145.9" stroke-width="3.67"/><path d="M511.0 145.9 L515.7 143.5 L520.6 141.2 L525.6 139.1 L530.6 137.0" stroke-width="3.19"/><path d="M530.6 137.0 L535.8 135.1 L541.1 133.3 L546.5 131.6 L552.0 130.0" stroke-width="2.72"/><path d="M425.2 242.4 Q401.8 210.1 368.4 195.9" stroke-width="3.46"/><path d="M401.8 210.1 Q393.4 201.1 373.0 200.1" stroke-width="1.90"/><path d="M433.6 223.9 Q470.8 212.2 506.0 215.8" stroke-width="3.20"/><path d="M470.8 212.2 Q490.4 214.2 498.0 224.1" stroke-width="1.76"/><path d="M443.7 206.6 Q436.2 175.1 438.3 145.7" stroke-width="2.93"/><path d="M436.2 175.1 Q431.2 165.5 414.1 164.0" stroke-width="1.61"/><path d="M455.6 190.5 Q479.0 188.0 497.3 177.1" stroke-width="2.67"/><path d="M479.0 188.0 Q490.7 191.0 490.4 201.9" stroke-width="1.47"/><path d="M469.3 175.8 Q462.6 156.2 462.9 137.3" stroke-width="2.41"/><path d="M462.6 156.2 Q460.9 150.2 447.3 152.3" stroke-width="1.33"/><path d="M484.7 162.6 Q505.2 173.8 517.5 191.1" stroke-width="2.15"/><path d="M505.2 173.8 Q514.7 178.0 512.2 190.2" stroke-width="1.18"/><path d="M501.8 151.1 Q507.3 132.9 503.8 116.0" stroke-width="1.89"/><path d="M507.3 132.9 Q508.7 123.3 498.1 121.7" stroke-width="1.04"/><path d="M416.0 328.0 L417.0 333.5 L418.1 338.9 L419.4 344.2 L420.8 349.3" stroke-width="7.00"/><path d="M420.8 349.3 L422.3 354.4 L424.0 359.3 L425.8 364.2 L427.8 368.9" stroke-width="6.52"/><path d="M427.8 368.9 L429.9 373.6 L432.1 378.2 L434.4 382.6 L436.9 387.0" stroke-width="6.05"/><path d="M436.9 387.0 L439.5 391.3 L442.2 395.4 L445.0 399.5 L447.9 403.6" stroke-width="5.57"/><path d="M447.9 403.6 L451.0 407.5 L454.1 411.3 L457.4 415.1 L460.8 418.8" stroke-width="5.10"/><path d="M460.8 418.8 L464.2 422.3 L467.8 425.9 L471.4 429.3 L475.2 432.7" stroke-width="4.62"/><path d="M475.2 432.7 L479.0 436.0 L483.0 439.2 L487.0 442.4 L491.1 445.5" stroke-width="4.14"/><path d="M491.1 445.5 L495.3 448.5 L499.5 451.5 L503.9 454.4 L508.3 457.2" stroke-width="3.67"/><path d="M508.3 457.2 L512.8 460.0 L517.3 462.7 L522.0 465.4 L526.6 468.0" stroke-width="3.19"/><path d="M526.6 468.0 L531.4 470.6 L536.2 473.1 L541.1 475.6 L546.0 478.0" stroke-width="2.72"/><path d="M424.0 359.3 Q407.3 376.3 387.9 385.9" stroke-width="3.46"/><path d="M407.3 376.3 Q412.1 381.3 405.0 394.4" stroke-width="1.90"/><path d="M432.1 378.2 Q461.1 381.2 485.0 392.7" stroke-width="3.20"/><path d="M461.1 381.2 Q475.0 385.0 477.0 396.9" stroke-width="1.76"/><path d="M442.2 395.4 Q431.1 431.2 416.5 461.9" stroke-width="2.93"/><path d="M431.1 431.2 Q443.1 440.1 443.1 457.1" stroke-width="1.61"/><path d="M454.1 411.3 Q493.2 412.5 527.9 420.0" stroke-width="2.67"/><path d="M493.2 412.5 Q511.2 417.4 517.2 430.2" stroke-width="1.47"/><path d="M467.8 425.9 Q465.9 452.2 452.8 472.3" stroke-width="2.41"/><path d="M465.9 452.2 Q477.3 456.7 476.7 469.2" stroke-width="1.33"/><path d="M483.0 439.2 Q504.3 430.1 522.3 419.0" stroke-width="2.15"/><path d="M504.3 430.1 Q518.9 428.5 521.4 434.9" stroke-width="1.18"/></g>
+<g fill="none" stroke="#ffe3c8" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 22"><path d="M400 270 C404 170 262 92 96 176" class="motif-flow"/><path d="M400 330 C408 434 270 516 104 440" class="motif-flow"/><path d="M416 272 C432 204 478 150 552 130" class="motif-flow"/><path d="M416 328 C428 402 480 446 546 478" class="motif-flow"/></g>
+<ellipse cx="404.0" cy="300.0" rx="34" ry="40" fill="#fde5bd"/>
+<path d="M404.0 272.0 V328.0" stroke="#7a1d12" stroke-width="10" stroke-linecap="round" fill="none"/>
+<g class="motif-clot"><circle cx="404.0" cy="300.0" r="12" fill="#1a3358" stroke="#fff" stroke-width="3"/></g>
+<circle class="motif-ring" cx="404.0" cy="300.0" r="52" fill="none" stroke="#1a3358" stroke-width="2.5"/>
+</svg>
+      <figcaption>
+        <span>Illustration of CRAO: blood flow stops and the inner retina becomes ischemic.<sup class="fn"><a href="#fn-3" id="fr-3" aria-label="Source 3">3</a></sup></span>
+        <button type="button" class="motif-btn" data-motif-toggle>Pause</button>
+      </figcaption>
+    </figure>
+    <ul class="proofs">
+      <li><b>Phase&nbsp;2 and&nbsp;3</b><span>KIO-401 studies in CRAO completed in Japan by Senju<sup class="fn"><a href="#fn-2" id="fr-2" aria-label="Source 2">2</a></sup></span></li>
+      <li><b>2027</b><span>Targeted start of a multinational Phase 3 registration trial, subject to funding and regulatory alignment<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></span></li>
+      <li><b>Up to $285M</b><span>Potential milestones from Théa on KIO-301, plus tiered royalties<sup class="fn"><a href="#fn-4" id="fr-4" aria-label="Source 4">4</a></sup></span></li>
+      <li><b>$16.3M</b><span>Cash and short-term investments at September 30, 2026<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="condition" class="sec-tint split">
+  <div class="half field">
+    <div class="half-in">
+      <p class="huge">80<i>%+</i></p>
+      <p class="huge-label">of CRAO patients are left with permanent, severe vision loss, worse than 20/200.<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></p>
+      <p class="field-note">There is no approved therapy. Ocular massage, clot-dissolving drugs and other methods have limited to no efficacy.<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></p>
+    </div>
+  </div>
+  <div class="half">
+    <div class="half-in">
+      <p class="eyebrow">The condition</p>
+      <h2>When blood flow to the retina stops, time is critical</h2>
+      <ol class="steps">
+        <li class="reveal"><b>The central retinal artery is blocked.</b> Blood flow to the retina stops.</li>
+        <li class="reveal" style="--d:.08s"><b>The inner retina becomes ischemic.</b> Cells are cut off from oxygen and nutrients.</li>
+        <li class="reveal" style="--d:.16s"><b>Calpains switch on within 48 hours.</b> Calcium floods the cells and activates these enzymes, which break down proteins the cells need to survive.<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></li>
+        <li class="reveal" style="--d:.24s"><b>Retinal cells die.</b> The vision loss that follows is often sudden and permanent.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></li>
+      </ol>
+      <p><strong>KIO-401 (mitucapistat)</strong> is a neuroprotective, oral small molecule designed to inhibit activated calpain, with the aim of protecting retinal cells and preserving visual function after the injury.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" class="sec-white">
+  <div class="wrap">
+    <div class="ev-head">
+      <div>
+        <p class="eyebrow">KIO-401 Phase 3 in Japan</p>
+        <h2>Legally blind at the start, about 21 letters gained on KIO-401</h2>
+      </div>
+      <p class="lead">In patients whose vision was worse than 20/400 at baseline, the World Health Organization definition of legal blindness, KIO-401 patients gained roughly 21 letters on the ETDRS eye chart at 12 weeks, against about 9 on placebo (subgroup of 27 and 23 patients, observed data, p=0.0195).<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></p>
+    </div>
+    <div class="charts reveal" data-viz>
+      <figure>
+        <figcaption><span class="num">about 9</span> letters gained on placebo</figcaption>
+        <svg class="optotypes pbo" viewBox="0 0 480 285" aria-hidden="true"><g class="opt on" style="--i:0" transform="translate(26.8 4.0) scale(10.400)"><path fill="currentColor" d="M0 0H1.15L4 3.55V0H5V5H3.85L1 1.45V5H0Z"/></g><g class="opt on" style="--i:1" transform="translate(120.4 4.0) scale(10.400)"><path d="M4.44 3A2 2 0 1 1 4.44 2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:2" transform="translate(214.0 4.0) scale(10.400)"><path fill="currentColor" d="M0 0H1V2.55L3.65 0H5L2.5 2.4L5 5H3.7L1.8 3.05L1 3.82V5H0Z"/></g><g class="opt on" style="--i:3" transform="translate(307.6 4.0) scale(10.400)"><path fill="currentColor" d="M0 0H5V1L1.4 4H5V5H0V4L3.6 1H0Z"/></g><g class="opt on" style="--i:4" transform="translate(401.2 4.0) scale(10.400)"><circle cx="2.5" cy="2.5" r="2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:5" transform="translate(69.4 77.8) scale(8.320)"><path d="M.5 5V.5H3.1A1.25 1.25 0 0 1 3.1 3H.5M2.7 3L4.4 5" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:6" transform="translate(144.3 77.8) scale(8.320)"><path fill="currentColor" d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/></g><g class="opt on" style="--i:7" transform="translate(219.2 77.8) scale(8.320)"><path d="M4.4 1.35C4 .75 3.3 .5 2.5 .5C1.4 .5 .6 .9 .6 1.55C.6 2.3 1.5 2.4 2.5 2.5S4.4 2.75 4.4 3.45S3.6 4.5 2.5 4.5C1.6 4.5 .9 4.2 .55 3.6" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:8" transform="translate(294.1 77.8) scale(8.320)"><path d="M.5 .5H2.5A2 2 0 0 1 2.5 4.5H.5Z" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(369.0 77.8) scale(8.320)"><path fill="currentColor" d="M0 0H1V2.55L3.65 0H5L2.5 2.4L5 5H3.7L1.8 3.05L1 3.82V5H0Z"/></g><g class="opt" transform="translate(103.6 136.9) scale(6.656)"><path d="M.5 .5H2.5A2 2 0 0 1 2.5 4.5H.5Z" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(163.5 136.9) scale(6.656)"><circle cx="2.5" cy="2.5" r="2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(223.4 136.9) scale(6.656)"><path fill="currentColor" d="M0 0H1.1L2.5 3.65L3.9 0H5L3.05 5H1.95Z"/></g><g class="opt" transform="translate(283.3 136.9) scale(6.656)"><path fill="currentColor" d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/></g><g class="opt" transform="translate(343.2 136.9) scale(6.656)"><path d="M.5 5V.5H3.1A1.25 1.25 0 0 1 3.1 3H.5M2.7 3L4.4 5" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(130.8 184.2) scale(5.325)"><path d="M4.44 3A2 2 0 1 1 4.44 2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(178.8 184.2) scale(5.325)"><path fill="currentColor" d="M0 0H5V1L1.4 4H5V5H0V4L3.6 1H0Z"/></g><g class="opt" transform="translate(226.7 184.2) scale(5.325)"><path d="M.5 5V.5H3.1A1.25 1.25 0 0 1 3.1 3H.5M2.7 3L4.4 5" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(274.6 184.2) scale(5.325)"><path fill="currentColor" d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/></g><g class="opt" transform="translate(322.5 184.2) scale(5.325)"><path d="M4.4 1.35C4 .75 3.3 .5 2.5 .5C1.4 .5 .6 .9 .6 1.55C.6 2.3 1.5 2.4 2.5 2.5S4.4 2.75 4.4 3.45S3.6 4.5 2.5 4.5C1.6 4.5 .9 4.2 .55 3.6" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(152.7 222.8) scale(4.260)"><circle cx="2.5" cy="2.5" r="2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(191.0 222.8) scale(4.260)"><path fill="currentColor" d="M0 0H1.15L4 3.55V0H5V5H3.85L1 1.45V5H0Z"/></g><g class="opt" transform="translate(229.4 222.8) scale(4.260)"><path fill="currentColor" d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/></g><g class="opt" transform="translate(267.7 222.8) scale(4.260)"><path d="M.5 5V.5H3.1A1.25 1.25 0 0 1 3.1 3H.5M2.7 3L4.4 5" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(306.0 222.8) scale(4.260)"><path d="M4.44 3A2 2 0 1 1 4.44 2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(170.1 256.1) scale(3.408)"><path d="M.5 .5H2.5A2 2 0 0 1 2.5 4.5H.5Z" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(200.8 256.1) scale(3.408)"><path fill="currentColor" d="M0 0H1V2.55L3.65 0H5L2.5 2.4L5 5H3.7L1.8 3.05L1 3.82V5H0Z"/></g><g class="opt" transform="translate(231.5 256.1) scale(3.408)"><path d="M4.4 1.35C4 .75 3.3 .5 2.5 .5C1.4 .5 .6 .9 .6 1.55C.6 2.3 1.5 2.4 2.5 2.5S4.4 2.75 4.4 3.45S3.6 4.5 2.5 4.5C1.6 4.5 .9 4.2 .55 3.6" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(262.2 256.1) scale(3.408)"><path fill="currentColor" d="M0 0H1.15L4 3.55V0H5V5H3.85L1 1.45V5H0Z"/></g><g class="opt" transform="translate(292.8 256.1) scale(3.408)"><path fill="currentColor" d="M0 0H1.1L2.5 3.65L3.9 0H5L3.05 5H1.95Z"/></g></svg>
+      </figure>
+      <figure class="is-kio">
+        <figcaption><span class="num">about 21</span> letters gained on KIO-401, 200 mg a day</figcaption>
+        <svg class="optotypes kio" viewBox="0 0 480 285" aria-hidden="true"><g class="opt on" style="--i:0" transform="translate(26.8 4.0) scale(10.400)"><path fill="currentColor" d="M0 0H1.15L4 3.55V0H5V5H3.85L1 1.45V5H0Z"/></g><g class="opt on" style="--i:1" transform="translate(120.4 4.0) scale(10.400)"><path d="M4.44 3A2 2 0 1 1 4.44 2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:2" transform="translate(214.0 4.0) scale(10.400)"><path fill="currentColor" d="M0 0H1V2.55L3.65 0H5L2.5 2.4L5 5H3.7L1.8 3.05L1 3.82V5H0Z"/></g><g class="opt on" style="--i:3" transform="translate(307.6 4.0) scale(10.400)"><path fill="currentColor" d="M0 0H5V1L1.4 4H5V5H0V4L3.6 1H0Z"/></g><g class="opt on" style="--i:4" transform="translate(401.2 4.0) scale(10.400)"><circle cx="2.5" cy="2.5" r="2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:5" transform="translate(69.4 77.8) scale(8.320)"><path d="M.5 5V.5H3.1A1.25 1.25 0 0 1 3.1 3H.5M2.7 3L4.4 5" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:6" transform="translate(144.3 77.8) scale(8.320)"><path fill="currentColor" d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/></g><g class="opt on" style="--i:7" transform="translate(219.2 77.8) scale(8.320)"><path d="M4.4 1.35C4 .75 3.3 .5 2.5 .5C1.4 .5 .6 .9 .6 1.55C.6 2.3 1.5 2.4 2.5 2.5S4.4 2.75 4.4 3.45S3.6 4.5 2.5 4.5C1.6 4.5 .9 4.2 .55 3.6" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:8" transform="translate(294.1 77.8) scale(8.320)"><path d="M.5 .5H2.5A2 2 0 0 1 2.5 4.5H.5Z" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:9" transform="translate(369.0 77.8) scale(8.320)"><path fill="currentColor" d="M0 0H1V2.55L3.65 0H5L2.5 2.4L5 5H3.7L1.8 3.05L1 3.82V5H0Z"/></g><g class="opt on" style="--i:10" transform="translate(103.6 136.9) scale(6.656)"><path d="M.5 .5H2.5A2 2 0 0 1 2.5 4.5H.5Z" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:11" transform="translate(163.5 136.9) scale(6.656)"><circle cx="2.5" cy="2.5" r="2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:12" transform="translate(223.4 136.9) scale(6.656)"><path fill="currentColor" d="M0 0H1.1L2.5 3.65L3.9 0H5L3.05 5H1.95Z"/></g><g class="opt on" style="--i:13" transform="translate(283.3 136.9) scale(6.656)"><path fill="currentColor" d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/></g><g class="opt on" style="--i:14" transform="translate(343.2 136.9) scale(6.656)"><path d="M.5 5V.5H3.1A1.25 1.25 0 0 1 3.1 3H.5M2.7 3L4.4 5" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:15" transform="translate(130.8 184.2) scale(5.325)"><path d="M4.44 3A2 2 0 1 1 4.44 2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:16" transform="translate(178.8 184.2) scale(5.325)"><path fill="currentColor" d="M0 0H5V1L1.4 4H5V5H0V4L3.6 1H0Z"/></g><g class="opt on" style="--i:17" transform="translate(226.7 184.2) scale(5.325)"><path d="M.5 5V.5H3.1A1.25 1.25 0 0 1 3.1 3H.5M2.7 3L4.4 5" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:18" transform="translate(274.6 184.2) scale(5.325)"><path fill="currentColor" d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/></g><g class="opt on" style="--i:19" transform="translate(322.5 184.2) scale(5.325)"><path d="M4.4 1.35C4 .75 3.3 .5 2.5 .5C1.4 .5 .6 .9 .6 1.55C.6 2.3 1.5 2.4 2.5 2.5S4.4 2.75 4.4 3.45S3.6 4.5 2.5 4.5C1.6 4.5 .9 4.2 .55 3.6" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt on" style="--i:20" transform="translate(152.7 222.8) scale(4.260)"><circle cx="2.5" cy="2.5" r="2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(191.0 222.8) scale(4.260)"><path fill="currentColor" d="M0 0H1.15L4 3.55V0H5V5H3.85L1 1.45V5H0Z"/></g><g class="opt" transform="translate(229.4 222.8) scale(4.260)"><path fill="currentColor" d="M0 0H1V2H4V0H5V5H4V3H1V5H0Z"/></g><g class="opt" transform="translate(267.7 222.8) scale(4.260)"><path d="M.5 5V.5H3.1A1.25 1.25 0 0 1 3.1 3H.5M2.7 3L4.4 5" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(306.0 222.8) scale(4.260)"><path d="M4.44 3A2 2 0 1 1 4.44 2" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(170.1 256.1) scale(3.408)"><path d="M.5 .5H2.5A2 2 0 0 1 2.5 4.5H.5Z" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(200.8 256.1) scale(3.408)"><path fill="currentColor" d="M0 0H1V2.55L3.65 0H5L2.5 2.4L5 5H3.7L1.8 3.05L1 3.82V5H0Z"/></g><g class="opt" transform="translate(231.5 256.1) scale(3.408)"><path d="M4.4 1.35C4 .75 3.3 .5 2.5 .5C1.4 .5 .6 .9 .6 1.55C.6 2.3 1.5 2.4 2.5 2.5S4.4 2.75 4.4 3.45S3.6 4.5 2.5 4.5C1.6 4.5 .9 4.2 .55 3.6" fill="none" stroke="currentColor" stroke-width="1"/></g><g class="opt" transform="translate(262.2 256.1) scale(3.408)"><path fill="currentColor" d="M0 0H1.15L4 3.55V0H5V5H3.85L1 1.45V5H0Z"/></g><g class="opt" transform="translate(292.8 256.1) scale(3.408)"><path fill="currentColor" d="M0 0H1.1L2.5 3.65L3.9 0H5L3.05 5H1.95Z"/></g></svg>
+      </figure>
+    </div>
+    <p class="chart-key">Each coloured letter stands for one letter gained. Five letters make one line on the chart.</p>
+    <div class="ev-notes">
+      <div>
+        <h3>Across all patients</h3>
+        <p>The Phase 3 did not reach statistical significance on its primary endpoint, change in visual acuity at 12 weeks across all patients (p=0.0949); the difference favored KIO-401 numerically. The Phase 3 was randomized, controlled and double-masked, at 14 sites in Japan, with treatment started within 48 hours of symptoms.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup><sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></p>
+      </div>
+      <div>
+        <h3>Phase 2a and safety</h3>
+        <p>The randomized Phase 2a reported a statistically significant visual-acuity improvement compared with a prospective observational registry (p=0.0398).<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup> The company reports no serious study drug-related adverse events in the Phase 3.<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></p>
+      </div>
+      <blockquote>
+        <p>"The reported clinical trial outcomes are the first encouraging results for a neuroprotective drug for CRAO and strongly support further evaluation of KIO-401."<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+        <cite>Brian Mac Grory, Associate Professor of Neurology and Ophthalmology, Duke; chair of the writing group for the American Heart Association scientific statement on CRAO<sup class="fn"><a href="#fn-10" id="fr-10" aria-label="Source 10">10</a></sup>; a Kiora key opinion leader<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" class="sec-tint">
+  <div class="wrap">
+    <div class="pl-head">
+      <div>
+        <p class="eyebrow">Pipeline</p>
+        <h2>A Phase 3-ready asset and a partnered Phase 2 program</h2>
+      </div>
+      <blockquote class="strem">
+        <p>"The addition of KIO-401 transforms Kiora into a late-stage retinal therapeutics company."<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p>
+        <cite>Brian M. Strem, PhD, President and CEO</cite>
+      </blockquote>
+    </div>
+    <div class="pipe reveal" data-viz role="group" aria-label="Development pipeline">
+      <div class="pipe-row pipe-cols" aria-hidden="true"><span>Program and indication</span><span class="stages"><i>Preclinical</i><i>Phase 1</i><i>Phase 2</i><i>Phase 3</i></span><span>Rights</span></div>
+      <div class="pipe-row lead-row"><span><b>KIO-401</b> Central retinal artery occlusion</span><span class="stages"><span class="bar" style="--w:80%">Phase 3 planned, 2027</span></span><span>Americas, Europe, Middle East, Africa</span></div>
+      <div class="pipe-row"><span><b>KIO-401</b> Non-arteritic anterior ischemic optic neuropathy (NAION)</span><span class="stages"><span class="bar planned" style="--w:75%">Phase 2b planned, 2028</span></span><span>Americas, Europe, Middle East, Africa</span></div>
+      <div class="pipe-row"><span><b>KIO-301</b> Retinitis pigmentosa, advanced</span><span class="stages"><span class="bar" style="--w:66%">Phase 2 enrolling</span></span><span>Partnered</span></div>
+      <div class="pipe-row"><span><b>KIO-301</b> Other inherited retinal diseases</span><span class="stages"><span class="bar early" style="--w:50%">Phase 1</span></span><span>Partnered</span></div>
+    </div>
+    <div class="plan">
+      <div>
+        <h3>CRAO registration trial</h3>
+        <ul class="ruled">
+          <li>Planned as randomized and double-masked, more than 100 patients<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></li>
+          <li>Up to 50 sites in the US, Europe and Asia; 200 mg a day, started within 48 hours of symptoms<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></li>
+          <li>Type B pre-IND meeting with the FDA requested; final design follows regulatory discussions<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></li>
+          <li>Orphan drug designation requested in early November 2026<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Next: NAION</h3>
+        <p>NAION is reduced blood flow to the optic nerve, a second acute cause of vision loss with no approved therapy. Kiora plans a Phase 2b trial with initiation targeted for 2028, subject to funding and regulatory considerations.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+        <h3 class="sub">A platform beyond these two</h3>
+        <p>Kiora also sees potential in glaucoma and in next-generation calpain inhibitors for ophthalmic and non-ophthalmic uses, starting with preclinical evaluation.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup><sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+      </div>
+      <div>
+        <h3>Why the deal fits</h3>
+        <p>Senju has completed Phase 2 and Phase 3 studies of KIO-401 and keeps the rights in Asia. Kiora agreed to pay $3.5 million up front and $12.5 million on technology transfer, expected in 2027, plus further regulatory and commercial milestones and single-digit royalties.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup><sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></p>
+        <p>Kiora also holds a right of first refusal for Australia and New Zealand.<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></p>
+        <p>Kiora had already partnered with Senju on KIO-301.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kio301" class="sec-dark">
+  <div class="wrap">
+    <div class="k-top">
+      <div class="k-copy">
+        <p class="eyebrow">KIO-301, partnered</p>
+        <h2>A molecular photoswitch designed to restore light sensitivity</h2>
+        <p class="lead">In retinitis pigmentosa the light-sensing cells die, while the retinal ganglion cells behind them remain. KIO-301 is designed to enter those cells and turn them on in the presence of light, whatever the underlying gene mutation.<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup><sup class="fn"><a href="#fn-6" id="fr-6" aria-label="Source 6">6</a></sup></p>
+      </div>
+      <figure class="fmri reveal">
+        <img src="img/fmri.jpg" alt="Functional MRI scans of three participants showing activity in the visual cortex at baseline and on days 2, 14 and 29" width="1535" height="792" loading="lazy">
+        <figcaption>Functional MRI, Phase 1 ABACUS study (open-label, six participants). NLP: no light perception; BLP: bare light perception; CF: counting fingers. Company presentation; study published in <i>Nature Medicine</i>, 2026.<sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup></figcaption>
+      </figure>
+    </div>
+    <div class="k-cols">
+      <div>
+        <h3>Published in <i>Nature Medicine</i></h3>
+        <p>The first-in-human Phase 1 dosed 12 eyes in six people with late-stage disease. It met its primary safety endpoint with no serious adverse events. Exploratory measures showed light-induced activity in the visual cortex, and participant-reported quality-of-life scores improved.<sup class="fn"><a href="#fn-6" aria-label="Source 6">6</a></sup></p>
+      </div>
+      <div>
+        <h3>Phase 2 enrolling</h3>
+        <p>ABACUS-2 is a 36-patient, randomized, controlled, double-masked, multiple-dose study. It is enrolling the 100&nbsp;&micro;g cohort, with topline data expected by the end of 2027.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup><sup class="fn"><a href="#fn-5" id="fr-5" aria-label="Source 5">5</a></sup> KIO-301 holds orphan drug designation in the US (2022) and orphan medicinal product designation in the EU.<sup class="fn"><a href="#fn-5" aria-label="Source 5">5</a></sup></p>
+      </div>
+      <div>
+        <h3>Three partners</h3>
+        <ul class="ruled">
+          <li><b>Théa Open Innovation</b> reimburses KIO-301 research costs and holds rights outside Asia: up to $285 million in milestones, royalties up to the low 20% range<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></li>
+          <li><b>Chong Kun Dang</b> licensed South Korea, with $1 million up front, August 2026<sup class="fn"><a href="#fn-7" id="fr-7" aria-label="Source 7">7</a></sup></li>
+          <li><b>Senju</b> holds an option on key Asian markets<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec-white">
+  <div class="wrap">
+    <div class="team-head">
+      <div>
+        <p class="eyebrow">Leadership</p>
+        <h2>Led by ophthalmology drug developers</h2>
+      </div>
+      <p class="lead">In September 2026 Kiora added Keith Lane to run clinical development and regulatory affairs, including registration studies for its current pipeline.<sup class="fn"><a href="#fn-8" id="fr-8" aria-label="Source 8">8</a></sup></p>
+    </div>
+    <ul class="people">
+      <li class="reveal"><img src="img/strem.jpg" alt="Brian M. Strem" width="600" height="600" loading="lazy"><h3>Brian M. Strem, PhD</h3><p class="role">President and CEO</p><p>Co-founder of Bayon Therapeutics and Okogen; earlier ophthalmology business development at Allergan and Shire.<sup class="fn"><a href="#fn-9" id="fr-9" aria-label="Source 9">9</a></sup></p></li>
+      <li class="reveal" style="--d:.08s"><img src="img/lane.jpg" alt="Keith J. Lane" width="600" height="600" loading="lazy"><h3>Keith J. Lane, MBA</h3><p class="role">EVP, Clinical Development and Regulatory Affairs</p><p>Former Chief Scientific Officer of Ora; has overseen more than 100 clinical trials, including more than 10 global pivotal Phase 3 ophthalmic studies.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p></li>
+      <li class="reveal" style="--d:.16s"><img src="img/tosca.jpg" alt="Melissa Tosca" width="600" height="600" loading="lazy"><h3>Melissa Tosca, CPA</h3><p class="role">Chief Financial Officer</p><p>24 years in public accounting and finance, including 17 at biotechnology and life science companies.<sup class="fn"><a href="#fn-9" aria-label="Source 9">9</a></sup></p></li>
+      <li class="reveal" style="--d:.24s"><img src="img/sperl.jpg" alt="Stefan Sperl" width="600" height="600" loading="lazy"><h3>Stefan Sperl, PhD</h3><p class="role">EVP, CMC and Operations</p><p>Co-founder of Panoptes Pharma; earlier managed development of XENLETA at Nabriva from early preclinical work to Phase 2.<sup class="fn"><a href="#fn-9" aria-label="Source 9">9</a></sup></p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="investors" class="sec-tint">
+  <div class="wrap inv">
+    <div class="inv-facts">
+      <p class="eyebrow">For investors</p>
+      <h2>Go deeper with Kiora</h2>
+      <p class="huge-cash">$16.3M</p>
+      <p class="huge-cash-label">cash and short-term investments at September 30, 2026, plus $2.2 million in collaboration, tax and other receivables<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p>
+      <ul class="ruled">
+        <li>$1.0 million collaboration revenue in Q3 2026, the South Korea upfront payment<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></li>
+        <li>Net loss of $1.7 million in Q3 2026<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></li>
+        <li>4,424,387 common shares outstanding at November 10, 2026<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></li>
+        <li>At September 30: pre-funded warrants for 1,938,822 shares, other warrants for 15,897,577 (including 7,864,726 due to expire on November 28 unless exercised) and 701,721 stock options<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></li>
+        <li>Kiora is evaluating financing alternatives to fund KIO-401 development<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://d1io3yog0oux5.cloudfront.net/_7a6bec122ac6c82e8e6f229abf4ed813/kiorapharma/db/2292/22811/pdf/Kiora_Pharma_Corporate_Presentation_October_29_2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">View Investor Presentation</a>
+        <a class="btn btn-ghost" href="https://ir.kiorapharma.com/news-events/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Sign up for investor alerts</a>
+      </div>
+      <p class="contact">Investor relations: <a href="mailto:investors@kiorapharma.com">investors@kiorapharma.com</a></p>
+    </div>
+    <div class="inv-news">
+      <h3>Recent news</h3>
+      <ul class="news">
+        <li><time datetime="2026-11-19">Nov 19, 2026</time><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/258/how-kio-401-positions-kiora-as-a-late-stage-retinal-therapeutics-company?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">CEO video: how KIO-401 positions Kiora as a late-stage retinal therapeutics company</a></li>
+        <li><time datetime="2026-11-12">Nov 12, 2026</time><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/256/kiora-pharmaceuticals-reports-third-quarter-2026-financial-results-and-provides-corporate-update?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Third quarter 2026 results and corporate update</a></li>
+        <li><time datetime="2026-10-29">Oct 29, 2026</time><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/255/kiora-pharmaceuticals-in-licenses-late-stage-oral-neuroprotective-calpain-inhibitor-for-central-retinal-artery-occlusion-crao-with-planned-expansion-into-naion-asset-completed-phase-3-clinical-trial-in-crao-in-japan?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">In-licensing of KIO-401 for central retinal artery occlusion</a></li>
+        <li><time datetime="2026-09-08">Sep 8, 2026</time><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/254/kiora-pharmaceuticals-appoints-keith-j-lane-as-executive-vice-president-of-global-clinical-development-and-regulatory-affairs?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Keith J. Lane appointed to lead clinical development and regulatory affairs</a></li>
+        <li><time datetime="2026-08-19">Aug 19, 2026</time><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/253/kiora-pharmaceuticals-licenses-south-korean-ophthalmic-development-and-commercialization-rights-for-kio-301-to-chong-kun-dang-pharmaceutical-corporation?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">South Korea license for KIO-301 to Chong Kun Dang</a></li>
+        <li><time datetime="2026-04-14">Apr 14, 2026</time><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/248/kioras-phase-1-abacus-study-of-kio-301-in-retinitis-pigmentosa-published-in-nature-medicine-phase-2-trial-underway?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=kiora-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">ABACUS Phase 1 results published in Nature Medicine</a></li>
+      </ul>
+      <div class="statements">
+        <div class="table-scroll">
+          <table class="fin">
+            <caption>Unaudited US dollars, as released</caption>
+            <thead><tr><th scope="col">Three months to September 30</th><th scope="col">2026</th><th scope="col">2025</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Collaboration revenue</th><td class="num">1,000,000</td><td class="num">0</td></tr>
+              <tr><th scope="row">General and administrative</th><td class="num">1,580,111</td><td class="num">1,443,827</td></tr>
+              <tr><th scope="row">Research and development</th><td class="num">1,949,864</td><td class="num">2,729,891</td></tr>
+              <tr><th scope="row">Collaboration credits</th><td class="num">(885,559)</td><td class="num">(1,658,248)</td></tr>
+              <tr><th scope="row">Change in contingent consideration</th><td class="num">46,169</td><td class="num">(1,721,033)</td></tr>
+              <tr><th scope="row">Net (loss) income</th><td class="num">(1,749,521)</td><td class="num">26,806</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Cash and short-term investments were $17.1 million at December 31, 2025.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup> Full statements and notes are in the <a href="https://www.sec.gov/Archives/edgar/data/1372514/000137251426000092/0001372514-26-000092-index.htm" target="_blank" rel="noopener">Form 10-Q for September 30, 2026</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<p class="edgar"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001372514&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a></p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/256/kiora-pharmaceuticals-reports-third-quarter-2026-financial-results-and-provides-corporate-update" target="_blank" rel="noopener">Third quarter 2026 results release</a>, Nov 12, 2026</li>
+  <li id="fn-2"><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/255/kiora-pharmaceuticals-in-licenses-late-stage-oral-neuroprotective-calpain-inhibitor-for-central-retinal-artery-occlusion-crao-with-planned-expansion-into-naion-asset-completed-phase-3-clinical-trial-in-crao-in-japan" target="_blank" rel="noopener">KIO-401 in-licensing release</a>, Oct 29, 2026</li>
+  <li id="fn-3"><a href="https://d1io3yog0oux5.cloudfront.net/_7a6bec122ac6c82e8e6f229abf4ed813/kiorapharma/db/2292/22811/pdf/Kiora_Pharma_Corporate_Presentation_October_29_2026.pdf" target="_blank" rel="noopener">Kiora corporate presentation</a>, Q4 2026 (CRAO: slide 7; Senju studies: slides 8 to 13; planned Phase 3: slide 14; KIO-301: slides 19 to 25)</li>
+  <li id="fn-4"><a href="https://www.sec.gov/Archives/edgar/data/1372514/000137251426000092/0001372514-26-000092-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a></li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1372514/000137251426000024/0001372514-26-000024-index.htm" target="_blank" rel="noopener">Form 10-K for the year ended December 31, 2025</a></li>
+  <li id="fn-6"><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/248/kioras-phase-1-abacus-study-of-kio-301-in-retinitis-pigmentosa-published-in-nature-medicine-phase-2-trial-underway" target="_blank" rel="noopener">ABACUS Phase 1 publication release</a>, Apr 14, 2026</li>
+  <li id="fn-7"><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/253/kiora-pharmaceuticals-licenses-south-korean-ophthalmic-development-and-commercialization-rights-for-kio-301-to-chong-kun-dang-pharmaceutical-corporation" target="_blank" rel="noopener">South Korea license release</a>, Aug 19, 2026</li>
+  <li id="fn-8"><a href="https://ir.kiorapharma.com/news-events/news-releases/detail/254/kiora-pharmaceuticals-appoints-keith-j-lane-as-executive-vice-president-of-global-clinical-development-and-regulatory-affairs" target="_blank" rel="noopener">Leadership appointment release</a>, Sep 8, 2026</li>
+  <li id="fn-9"><a href="https://kiorapharma.com/about/" target="_blank" rel="noopener">Kiora website, executive team</a></li>
+  <li id="fn-10"><a href="https://www.sec.gov/Archives/edgar/data/1372514/000137251426000088/ex991-pressreleasesenjulic.htm" target="_blank" rel="noopener">Exhibit 99.1 to Form 8-K, KIO-401 in-licensing</a>, Oct 29, 2026</li>
+</ol>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Kiora investor relations website. It is not affiliated with, endorsed by, or maintained by Kiora Pharmaceuticals, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://ir.kiorapharma.com/">ir.kiorapharma.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, about which its Form 10-Q for the quarter ended September 30, 2026 says there is substantial doubt; the timing, design, funding, enrollment and outcome of clinical trials of KIO-401 and KIO-301; whether results of Senju's studies in Japan will be reproduced in further trials; FDA and other regulatory feedback and approvals, including orphan drug designation; reliance on licensors and collaboration partners; potential dilution; continued listing on Nasdaq; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Kiora's Form 10-K for 2025, its Form 10-Q for the quarter ended September 30, 2026, its October 29, 2026 corporate presentation and its press releases through November 19, 2026. KIO-401 and KIO-301 are investigational and neither has been approved for sale.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
